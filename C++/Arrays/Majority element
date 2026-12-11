@@ -1,0 +1,42 @@
+//better solution but space(O(n))
+
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+
+        unordered_map<int,int> mp;
+
+        for(int x: nums){
+            mp[x]++;
+        }
+
+        for(const auto& [key, value] : mp){
+            if(value >(nums.size())/2){
+               return key;
+            }
+        }
+        return 0;
+    }
+};
+
+//Optimized solution with space(O(1)) --> Boyer-moore voti g algorithm
+
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+
+        int candidate = 0;
+        int count = 0;
+        for (int x : nums) {
+
+            if (count == 0)
+                candidate = x;
+
+            if (x == candidate)
+                count++;
+            else
+                count--;
+        }
+        return candidate;
+    }
+};
